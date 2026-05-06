@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: conversation-rag-backend
+    env: docker
+    plan: free
+    region: ohio
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+    disk:
+      name: chroma-db-data
+      mountPath: /app/chroma_db
+      sizeGB: 1
